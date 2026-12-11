@@ -17,7 +17,7 @@ Only scan hosts you own or have written permission to scan.
 ## Run it
 
 ```
-python port_scanner.py
+python "Port_ Scanner.py"
 ```
 
 Enter a target host and a port range such as `1-1000` when prompted.

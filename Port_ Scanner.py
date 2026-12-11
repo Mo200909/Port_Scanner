@@ -22,8 +22,12 @@ SERVICE_PORTS = {
 
 
 def scan_ports(target_ip, port_queue, open_ports):
-    while not port_queue.empty():
-        port = port_queue.get()
+    while True:
+        # get_nowait avoids a hang if another thread takes the last port first
+        try:
+            port = port_queue.get_nowait()
+        except queue.Empty:
+            break
         try:
             s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             s.settimeout(1)
